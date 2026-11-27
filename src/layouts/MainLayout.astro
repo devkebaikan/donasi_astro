@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import Seo from "../components/Seo.astro";
-import AppSplashScreen from "../components/ui/AppSplashScreen.astro";
+// import AppSplashScreen from "../components/ui/AppSplashScreen.astro";
 import ShareModal from "../components/ui/ShareModal.astro";
 import type { SeoProps } from "../lib/seo";
 
@@ -158,7 +158,7 @@ type Props = SeoProps;
 
   <body class="min-h-screen bg-neutral-100 text-neutral-700 antialiased">
     <!-- App Splash & Entrance Loader -->
-    <AppSplashScreen />
+    <!-- <AppSplashScreen /> -->
 
     <!-- GTM NoScript -->
     <!-- {
@@ -179,14 +179,16 @@ type Props = SeoProps;
         src={`https://www.googletagmanager.com/ns.html?id=GTM-MRG9WCSJ`}
         height="0"
         width="0"
-        style="display:none;visibility:hidden"></iframe>
+        style="display:none;visibility:hidden"
+      ></iframe>
     </noscript>
     <noscript>
       <iframe
         src={`https://www.googletagmanager.com/ns.html?id=GTM-WN8KVZ4`}
         height="0"
         width="0"
-        style="display:none;visibility:hidden"></iframe>
+        style="display:none;visibility:hidden"
+      ></iframe>
     </noscript>
 
     <!-- Meta Pixel NoScript -->
