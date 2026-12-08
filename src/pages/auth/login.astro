@@ -258,12 +258,22 @@ import { Image } from "astro:assets";
           const params = new URLSearchParams(window.location.search);
           window.location.href = params.get("from") ?? "/home";
         } catch (err: any) {
-          if (err?.status === 429 || err?.response?.status === 429) {
+          const status = err?.status ?? err?.response?.status;
+          const backendMsg =
+            err?.response?.data?.error ?? err?.response?.data?.message;
+
+          if (status === 429) {
             showError(
               "Terlalu banyak percobaan. Silakan coba lagi beberapa saat lagi.",
             );
+          } else if (status === 401) {
+            showError(backendMsg || "Nomor telepon/email atau password salah");
           } else {
-            showError(err.message ?? "Nomor Telepon atau Password Anda Salah");
+            showError(
+              backendMsg ??
+                err?.message ??
+                "Terjadi kesalahan, silakan coba lagi",
+            );
           }
         } finally {
           setLoading(false);

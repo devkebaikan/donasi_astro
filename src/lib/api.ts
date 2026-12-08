@@ -17,7 +17,10 @@ function addErrorInterceptor(instance: AxiosInstance): AxiosInstance {
     (res) => res,
     (err) => {
       const message =
-        err.response?.data?.message ?? err.message ?? "Terjadi kesalahan";
+        err.response?.data?.message ??
+        err.response?.data?.error ??
+        err.message ??
+        "Terjadi kesalahan";
       const error = new Error(message) as Error & { status?: number };
       error.status = err.response?.status;
       return Promise.reject(error);
@@ -102,7 +105,10 @@ export function useApi(): AxiosInstance {
       }
 
       const message =
-        err.response?.data?.message ?? err.message ?? "Terjadi kesalahan";
+        err.response?.data?.message ??
+        err.response?.data?.error ??
+        err.message ??
+        "Terjadi kesalahan";
       const error = new Error(message) as Error & {
         status?: number;
         response?: any;

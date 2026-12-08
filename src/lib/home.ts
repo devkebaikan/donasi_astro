@@ -60,7 +60,7 @@ export interface ProjectItem {
   status: string;
   activity: string;
   mitra: ProgramMitra;
-  description: string;
+  description: string | null;
   reason: string;
 }
 
@@ -97,7 +97,7 @@ const _storageBase = (
  * - If already absolute (http/https): returns as-is.
  * - Otherwise: prepends PUBLIC_STORAGE_URL/storage/{folder}/.
  */
-export function storageImg(filename: string, folder = ""): string {
+export function storageImg(filename?: string | null, folder = ""): string {
   if (!filename) return "";
   if (/^https?:\/\//.test(filename)) return filename;
   if (!_storageBase) return filename;
@@ -111,13 +111,14 @@ export function storageImg(filename: string, folder = ""): string {
  * - Absolute URL → as-is
  * - Slug → /{slug}
  */
-export function bannerHref(link: string): string {
+export function bannerHref(link?: string | null): string {
   if (!link || link === "No Link") return "#";
   return /^https?:\/\//.test(link) ? link : `/${link.replace(/^\/+/, "")}`;
 }
 
 /** Strips HTML tags and normalises whitespace. */
-export function stripHtml(html: string): string {
+export function stripHtml(html?: string | null): string {
+  if (!html) return "";
   return html
     .replace(/<[^>]*>/g, "")
     .replace(/\s+/g, " ")
