@@ -41,7 +41,7 @@ const paymentMethods: any[] = (pmData as any[]).filter((m: any) => {
 
 const banner = {
   name: "Infak Online",
-  image_url: "/assets/infak/infak-banner.jpg",
+  image_url: "/images/infak/infak-banner.jpg",
 };
 
 const nominalOptions = [10000, 25000, 50000, 100000];
@@ -134,6 +134,13 @@ const nominalOptions = [10000, 25000, 50000, 100000];
 <script>
   import { showToast } from "@/lib/toast";
   import { getIncomingReffCode, getIncomingLeads } from "@/lib/referral";
+  import {
+    getAttribution,
+    appendAttributionToUrl,
+    syncAttributionToCurrentUrl,
+  } from "@/lib/attribution";
+
+  syncAttributionToCurrentUrl();
 
   const page = document.getElementById("infaq-page") as HTMLElement;
   const walletBal = Number(page?.dataset.wallet ?? 0);
@@ -352,6 +359,7 @@ const nominalOptions = [10000, 25000, 50000, 100000];
 
     const reffCode = getIncomingReffCode();
     const incomingLeads = getIncomingLeads();
+    const { source, parameter_detail } = getAttribution();
 
     const raw: Record<string, unknown> = {
       type: "donation",
@@ -364,6 +372,8 @@ const nominalOptions = [10000, 25000, 50000, 100000];
       status: "Pending",
       ...(doa ? { doa } : {}),
       ...(atasNama ? { atas_nama: atasNama } : {}),
+      ...(source ? { source } : {}),
+      ...(parameter_detail ? { parameter_detail } : {}),
       ...(reffCode ? { reff_code: reffCode } : {}),
       ...(incomingLeads ? { leads: incomingLeads } : {}),
     };
@@ -381,7 +391,9 @@ const nominalOptions = [10000, 25000, 50000, 100000];
       const data = await res.json();
       if (!res.ok) throw new Error(data?.message ?? "Transaksi gagal");
 
-      window.location.href = `/invoice/${data?.data?.invoice}`;
+      window.location.href = appendAttributionToUrl(
+        `/invoice/${data?.data?.invoice}`,
+      );
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Terjadi kesalahan, coba lagi";

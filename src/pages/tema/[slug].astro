@@ -25,7 +25,7 @@ const themeData = await getProgramThemeBySlug(slug);
 const fallbackProjects = [
   {
     title: "Sedekah Makanan Berbuka untuk Korban Banjir Aceh",
-    image: "/images/banner/banner-qurban.avif",
+    image: "/images/banners/banner-qurban.avif",
     terkumpul: "2.500.000",
     pct: 50,
     donatur: 328,
@@ -35,7 +35,7 @@ const fallbackProjects = [
   },
   {
     title: "Bangun Masjid Sumatera untuk Korban Banjir",
-    image: "/images/banner/banner-qurban.avif",
+    image: "/images/banners/banner-qurban.avif",
     terkumpul: "5.000.000",
     pct: 50,
     donatur: 512,
@@ -49,7 +49,7 @@ const fallbackPrograms = [
   {
     link: "/campaign/1",
     title: "Bantu Renovasi Masjid Al-Ikhlas",
-    image: "/images/thumbnail/Artboard2-ezgif.com-jpg-to-webp-converter.webp",
+    image: "/images/thumbnails/artboard-2.webp",
     mitra: "Yayasan Al-Ikhlas",
     category: "Renovasi",
     progress_achieved: 75,
@@ -103,7 +103,7 @@ const theme = {
 const projects = hasApiPrograms
   ? rawPrograms.map((p: any) => ({
       title: p.judul,
-      image: p.image || "/images/banner/banner-qurban.avif",
+      image: p.image || "/images/banners/banner-qurban.avif",
       terkumpul: formatRupiah(p.saldo || 0).replace("Rp ", ""),
       pct: calculatePct(p.saldo || 0, p.target_nominal || 0),
       donatur: 0,
@@ -128,7 +128,7 @@ const programs = hasApiPrograms
         title: p.judul,
         image:
           p.image ||
-          "/images/thumbnail/Artboard2-ezgif.com-jpg-to-webp-converter.webp",
+          "/images/thumbnails/artboard-2.webp",
         mitra: p.mitra?.name || "Beramalbersama",
         category: p.category?.name || p.tipe?.name || "Kebaikan",
         progress_achieved: calculatePct(p.saldo || 0, p.target_nominal || 0),

@@ -118,6 +118,7 @@ const {
 <script>
   import { formatRupiah } from "@/lib/formatter";
   import { showToast } from "@/lib/toast";
+  import { appendAttributionToUrl } from "@/lib/attribution";
 
   function initNominalInput() {
     const section = document.getElementById("nominal-input");
@@ -197,7 +198,9 @@ const {
       if (projectId) params.set("project", projectId);
       params.set("from", "detail2");
 
-      window.location.assign(`/donasi/form/${programLink}/?${params.toString()}`);
+      window.location.assign(
+        appendAttributionToUrl(`/donasi/form/${programLink}/?${params.toString()}`),
+      );
     }
 
     document.removeEventListener("donate:open", handleDonate);

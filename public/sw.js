@@ -2,7 +2,7 @@ const CACHE_NAME = 'beramalbersama-v1';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json',
-  '/assets/loading_splash/loading_splash.mp4',
+  '/videos/loading-splash.mp4',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/icons/apple-touch-icon.png'
@@ -81,8 +81,8 @@ self.addEventListener('fetch', (event) => {
           networkResponse &&
           networkResponse.status === 200 &&
           (url.pathname.startsWith('/icons/') ||
-           url.pathname.startsWith('/assets/') ||
-           url.pathname.startsWith('/images/'))
+           url.pathname.startsWith('/images/') ||
+           url.pathname.startsWith('/videos/'))
         ) {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {

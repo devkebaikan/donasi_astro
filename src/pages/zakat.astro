@@ -23,25 +23,25 @@ const menuItems = [
   {
     key: "hasil",
     label: "Penghasilan",
-    icon: "/assets/zakat/penghasilan.png",
+    icon: "/images/zakat/penghasilan.png",
     zakatType: 6,
   },
   {
     key: "tabung",
     label: "Tabungan",
-    icon: "/assets/zakat/tabungan.png",
+    icon: "/images/zakat/tabungan.png",
     zakatType: 1,
   },
   {
     key: "dagang",
     label: "Perdagangan",
-    icon: "/assets/zakat/perdagangan.png",
+    icon: "/images/zakat/perdagangan.png",
     zakatType: 2,
   },
   {
     key: "emas",
     label: "Emas",
-    icon: "/assets/zakat/emas.png",
+    icon: "/images/zakat/emas.png",
     zakatType: 3,
   },
 ] as const;
@@ -352,6 +352,7 @@ const menuItems = [
 <script>
   import { formatRupiah } from "@/lib/formatter";
   import { showToast } from "@/lib/toast";
+  import { appendAttributionToUrl } from "@/lib/attribution";
 
   const page = document.getElementById("zakat-page") as HTMLElement;
   const nishabEmas = Number(page.dataset.nishabEmas ?? 0);
@@ -608,10 +609,12 @@ const menuItems = [
         }),
       );
 
-      window.location.href = `/donasi/form/${zakatLink}/?id=${zakatId}`;
+      window.location.href = appendAttributionToUrl(
+        `/donasi/form/${zakatLink}/?id=${zakatId}`,
+      );
     } else {
       localStorage.setItem("nominalInfaq", String(Math.round(zakat)));
-      window.location.href = "/infak";
+      window.location.href = appendAttributionToUrl("/infak");
     }
   });
 

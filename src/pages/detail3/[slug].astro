@@ -136,6 +136,8 @@ const campaignJsonLd = JSON.stringify({
 </MainLayout>
 
 <script>
+  import { appendAttributionToUrl } from "@/lib/attribution";
+
   const page = document.getElementById("detail3-page");
   if (page) {
     const slug = page.getAttribute("data-slug");
@@ -152,7 +154,9 @@ const campaignJsonLd = JSON.stringify({
       if (projectId) params.set("project", projectId);
       params.set("from", "detail3");
 
-      window.location.assign(`/donasi/nominal/${slug}?${params.toString()}`);
+      window.location.assign(
+        appendAttributionToUrl(`/donasi/nominal/${slug}?${params.toString()}`),
+      );
     });
   }
 </script>

@@ -19,6 +19,7 @@ export interface Touch {
 const LAST_COOKIE = "utm_params";
 const FIRST_COOKIE = "attr_first";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 hari
+const COOKIE_ATTRIBUTION_WINDOW_MS = 60 * 60 * 24 * 7 * 1000; // 7 hari jendela atribusi iklan
 const SESSION_TOUCH = "attr_session"; // cara masuk pada kunjungan (tab) ini
 
 const CLICK_IDS: Record<string, string> = {
@@ -95,6 +96,7 @@ function getAttributionParams(params: URLSearchParams): Record<string, string> {
     if (
       normalizedKey.startsWith("utm_") ||
       normalizedKey === "source" ||
+      normalizedKey === "from" ||
       Object.prototype.hasOwnProperty.call(CLICK_IDS, normalizedKey) ||
       /^(gad_|gclid$|dclid$|gbraid$|wbraid$|li_fat_id$|twclid$)/.test(
         normalizedKey,
@@ -179,19 +181,89 @@ function buildTouch(params: URLSearchParams): Touch {
   return { ...base, source: "direct", medium: "none", channel: "direct" };
 }
 
+function hasCampaignSignal(params: URLSearchParams): boolean {
+  return ["utm_source", ...Object.keys(CLICK_IDS)].some((k) => params.has(k));
+}
+
+function isSameCampaignIdentity(
+  a: Record<string, string> | undefined,
+  b: Record<string, string> | undefined,
+): boolean {
+  const filterIdentity = (obj: Record<string, string> | undefined) =>
+    Object.entries(obj ?? {}).filter(
+      ([k, v]) => Boolean(v) && k !== "from" && k !== "source",
+    );
+  const entriesA = filterIdentity(a);
+  const entriesB = filterIdentity(b);
+  if (entriesA.length !== entriesB.length) return false;
+  return entriesA.every(([k, v]) => b?.[k] === v);
+}
+
+function isValidNonDirectTouch(
+  touch: Touch | null,
+  maxAgeMs?: number,
+): touch is Touch {
+  if (!touch || touch.channel === "direct") return false;
+  if (!touch.source || touch.source === "direct") return false;
+  if (maxAgeMs !== undefined) {
+    if (typeof touch.ts !== "number") return false;
+    if (Date.now() - touch.ts > maxAgeMs) return false;
+  }
+  return true;
+}
+
 export function initAttribution() {
   const params = new URLSearchParams(location.search);
-  const hasCampaignSignal =
-    ["utm_source", ...Object.keys(CLICK_IDS)].some((k) => params.has(k));
+  const campaignSignal = hasCampaignSignal(params);
+  const incomingAttrParams = getAttributionParams(params);
 
   // Kunjungan (tab) dianggap sudah dievaluasi hanya kalau touch-nya benar-benar tersimpan
-  let firstOfSession = true;
-  try {
-    firstOfSession = !sessionStorage.getItem(SESSION_TOUCH);
-  } catch { }
+  const existingSession = readSessionTouch();
+  const firstOfSession = !existingSession;
 
-  // Navigasi internal biasa: jangan evaluasi ulang
-  if (!hasCampaignSignal && !firstOfSession) return;
+  // Navigasi internal biasa: jangan evaluasi ulang, cukup merge `from` / `source` jika ada
+  if (!campaignSignal && !firstOfSession) {
+    if (existingSession && (incomingAttrParams.from || incomingAttrParams.source)) {
+      const merged = { ...(existingSession.attribution_params ?? {}) };
+      if (incomingAttrParams.from) merged.from = incomingAttrParams.from;
+      if (incomingAttrParams.source && !merged.source) merged.source = incomingAttrParams.source;
+      existingSession.attribution_params = merged;
+      try {
+        sessionStorage.setItem(SESSION_TOUCH, JSON.stringify(existingSession));
+      } catch { }
+      if (isValidNonDirectTouch(existingSession)) {
+        writeCookie(LAST_COOKIE, existingSession);
+      }
+    }
+    return;
+  }
+
+  // Jika URL membawa UTM/click_id yang sama persis dengan session aktif (misal terbawa di URL form),
+  // jangan timpa session/cookie agar landing_path dan timestamp klik iklan asli tetap terjaga.
+  if (
+    campaignSignal &&
+    isValidNonDirectTouch(existingSession) &&
+    isSameCampaignIdentity(existingSession.attribution_params, incomingAttrParams)
+  ) {
+    const merged = { ...(existingSession.attribution_params ?? {}) };
+    let changed = false;
+    if (incomingAttrParams.from && merged.from !== incomingAttrParams.from) {
+      merged.from = incomingAttrParams.from;
+      changed = true;
+    }
+    if (incomingAttrParams.source && !merged.source) {
+      merged.source = incomingAttrParams.source;
+      changed = true;
+    }
+    if (changed) {
+      existingSession.attribution_params = merged;
+      try {
+        sessionStorage.setItem(SESSION_TOUCH, JSON.stringify(existingSession));
+      } catch { }
+      writeCookie(LAST_COOKIE, existingSession);
+    }
+    return;
+  }
 
   const touch = buildTouch(params);
 
@@ -248,31 +320,107 @@ function addTouchFields(
   }
 }
 
+export type AttributionOrigin = "session" | "cookie" | "url" | "none";
+
+function resolveAttribution(): { touch: Touch | null; from: AttributionOrigin } {
+  const currentParams = new URLSearchParams(location.search);
+  const urlHasSignal = hasCampaignSignal(currentParams);
+
+  // 1. Cek sessionStorage.attr_session (jika non-direct)
+  const sessionTouch = readSessionTouch();
+  if (isValidNonDirectTouch(sessionTouch)) {
+    const from: AttributionOrigin =
+      urlHasSignal && sessionTouch.landing_path === location.pathname
+        ? "url"
+        : "session";
+    return { touch: sessionTouch, from };
+  }
+
+  // 2. Jika session kosong/direct namun URL saat ini membawa sinyal kampanye (misal "Buka di Chrome")
+  if (urlHasSignal) {
+    return { touch: buildTouch(currentParams), from: "url" };
+  }
+
+  // 3. Fallback ke cookie utm_params (non-direct, umur <= 7 hari dari waktu klik iklan)
+  const cookieTouch = readCookie(LAST_COOKIE);
+  if (isValidNonDirectTouch(cookieTouch, COOKIE_ATTRIBUTION_WINDOW_MS)) {
+    return { touch: cookieTouch, from: "cookie" };
+  }
+
+  // 4. Direct
+  return { touch: null, from: "none" };
+}
+
+export function appendAttributionToUrl(targetUrl: string): string {
+  if (typeof window === "undefined") return targetUrl;
+
+  const { touch, from } = resolveAttribution();
+  if (from === "none" || !touch) return targetUrl;
+
+  const attrParams = touch.attribution_params ?? {};
+  if (Object.keys(attrParams).length === 0) return targetUrl;
+
+  try {
+    const isAbsolute = /^https?:\/\//i.test(targetUrl);
+    const url = new URL(targetUrl, window.location.origin);
+
+    Object.entries(attrParams).forEach(([key, value]) => {
+      if (value && !url.searchParams.has(key)) {
+        url.searchParams.set(key, value);
+      }
+    });
+
+    if (isAbsolute) return url.toString();
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return targetUrl;
+  }
+}
+
+export function syncAttributionToCurrentUrl(): void {
+  if (typeof window === "undefined") return;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  const updated = appendAttributionToUrl(current);
+  if (updated !== current) {
+    window.history.replaceState(null, "", updated);
+  }
+}
+
 export function getAttribution(): { source: string; parameter_detail: string } {
   if (typeof window === "undefined") {
     return { source: "direct", parameter_detail: "" };
   }
 
-  // Cara masuk pada kunjungan ini. Kalau datanya tidak ada, anggap direct.
-  const visit: Touch =
-    readSessionTouch() ?? {
-      source: "direct",
-      medium: "none",
-      channel: "direct",
-      landing_path: location.pathname,
-      ts: Date.now(),
-    };
+  const { touch, from } = resolveAttribution();
+  const urlFrom = new URLSearchParams(window.location.search).get("from")?.trim().slice(0, 100);
 
-  const source = visit.source || "direct";
+  if (from === "none" || !touch) {
+    if (urlFrom) {
+      const sp = new URLSearchParams();
+      sp.append("from", urlFrom);
+      sp.append("attr_from", "direct");
+      return { source: "direct", parameter_detail: sp.toString() };
+    }
+    return { source: "direct", parameter_detail: "" };
+  }
 
-  // Parameter mentah (utm_*, gclid, fbclid, source, dst)
-  const params = visit.attribution_params ?? {};
+  const source = touch.source || "direct";
+
+  // Parameter mentah (utm_*, gclid, fbclid, source, from, dst)
+  const params = touch.attribution_params ?? {};
   const searchParams = new URLSearchParams();
 
   // Masukkan query parameter sesuai urutan / yang tersedia
   Object.entries(params).forEach(([k, v]) => {
     if (v) searchParams.append(k, v);
   });
+
+  if (urlFrom && !searchParams.has("from")) {
+    searchParams.append("from", urlFrom);
+  }
+
+  // Penanda asal atribusi di paling akhir
+  searchParams.append("attr_from", from);
 
   return {
     source,

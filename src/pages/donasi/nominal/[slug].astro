@@ -205,6 +205,7 @@ if (fromParam === "detail3") {
 <script>
   import { formatRupiah } from "@/lib/formatter";
   import { showToast } from "@/lib/toast";
+  import { appendAttributionToUrl } from "@/lib/attribution";
 
   const root = document.getElementById("nominal-page");
   if (root) {
@@ -264,7 +265,7 @@ if (fromParam === "detail3") {
       if (fromSource) queryParams.set("from", fromSource);
 
       window.location.assign(
-        `/donasi/form/${slug}?${queryParams.toString()}`,
+        appendAttributionToUrl(`/donasi/form/${slug}?${queryParams.toString()}`),
       );
     }
 

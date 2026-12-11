@@ -277,7 +277,8 @@ const paymentMethods = (dataPaymentMethods ?? []).filter((m: any) => {
                 <p class="text-xs text-gray-400">
                   Sudah punya akun?{" "}
                   <a
-                    href={`/auth/login?from=/donasi/form/${slug}/?id=${programId}`}
+                    id="login-redirect-link"
+                    href={`/auth/login?from=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`}
                     class="text-primary-600 font-semibold hover:underline"
                   >
                     Login
@@ -443,9 +444,23 @@ const paymentMethods = (dataPaymentMethods ?? []).filter((m: any) => {
   import { showToast } from "@/lib/toast";
   import { formatRupiah } from "@/lib/formatter";
   import { getIncomingReffCode, getIncomingLeads } from "@/lib/referral";
-  import { getAttribution } from "@/lib/attribution";
+  import {
+    getAttribution,
+    appendAttributionToUrl,
+    syncAttributionToCurrentUrl,
+  } from "@/lib/attribution";
   import type { TransactionPayload } from "@/lib/types";
   import { trackAddToCart } from "@/lib/tracking";
+
+  syncAttributionToCurrentUrl();
+  const loginRedirectLink = document.getElementById(
+    "login-redirect-link",
+  ) as HTMLAnchorElement | null;
+  if (loginRedirectLink) {
+    loginRedirectLink.href = `/auth/login?from=${encodeURIComponent(
+      window.location.pathname + window.location.search,
+    )}`;
+  }
 
   // tracking add to chart
   trackAddToCart();
@@ -790,7 +805,9 @@ const paymentMethods = (dataPaymentMethods ?? []).filter((m: any) => {
       const data = await res.json();
       if (!res.ok) throw new Error(data?.message ?? "Transaksi gagal");
 
-      window.location.href = `/invoice/${data?.data?.invoice}/`;
+      window.location.href = appendAttributionToUrl(
+        `/invoice/${data?.data?.invoice}/`,
+      );
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Terjadi kesalahan, coba lagi";

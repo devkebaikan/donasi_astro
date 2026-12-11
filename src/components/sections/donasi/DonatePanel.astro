@@ -104,6 +104,7 @@ const displayNominals =
 <script>
   import { formatRupiah } from "@/lib/formatter";
   import { showToast } from "@/lib/toast";
+  import { appendAttributionToUrl } from "@/lib/attribution";
 
   const overlay = document.getElementById("donate-overlay");
   const panel = document.getElementById("donate-panel");
@@ -229,7 +230,9 @@ const displayNominals =
     const sourceQuery = source ? `&source=${encodeURIComponent(source)}` : "";
 
     window.location.assign(
-      `/donasi/form/${programLink}/?id=${programId}${projectQuery}${sourceQuery}`,
+      appendAttributionToUrl(
+        `/donasi/form/${programLink}/?id=${programId}${projectQuery}${sourceQuery}`,
+      ),
     );
   });
 </script>
