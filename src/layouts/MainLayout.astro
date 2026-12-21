@@ -5,9 +5,11 @@ import Seo from "../components/Seo.astro";
 import ShareModal from "../components/ui/ShareModal.astro";
 import type { SeoProps } from "../lib/seo";
 
-type Props = SeoProps;
+type Props = SeoProps & {
+  disableGoogleFonts?: boolean;
+};
 
-// const GTM_ID = import.meta.env.PUBLIC_GTM_ID;
+const { disableGoogleFonts = false, ...seoProps } = Astro.props;
 ---
 
 <!doctype html>
@@ -55,32 +57,38 @@ type Props = SeoProps;
     <link rel="manifest" href="/manifest.json" />
 
     <!-- SEO -->
-    <Seo {...Astro.props} />
+    <Seo {...seoProps} />
     <slot name="head" />
 
-    <!-- Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {
+      !disableGoogleFonts && (
+        <>
+          <!-- Font -->
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    />
+          <link
+            rel="preload"
+            as="style"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          />
 
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            media="print"
+            onload="this.media='all'"
+          />
 
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      />
-    </noscript>
+          <noscript>
+            <link
+              rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            />
+          </noscript>
+        </>
+      )
+    }
 
     <!-- Google Tag Manager -->
     <script is:inline>
