@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 
-import { Picture, getImage } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
 import { getCampaignByLink } from "@/lib/FetchData";
 import { formatRupiah } from "@/lib/formatter";
@@ -27,7 +27,7 @@ const heroPreload = await getImage({
   src: heroAir,
   widths: [400, 800, 1200],
   format: "webp",
-  quality: 72,
+  quality: 55,
 });
 
 let campaignData: any = null;
@@ -157,17 +157,17 @@ const cardShadow =
       <!-- ============ HEADER ============ -->
       <header class="flex items-center justify-between px-5 pt-4 pb-2 bg-[#fff8ee]">
         <div class="flex items-center gap-2">
-          <Picture
+          <Image
             src={logoColor}
             widths={[64, 96]}
             sizes="32px"
-            formats={["webp"]}
+            format="webp"
             quality={80}
             alt="Logo Beramal Bersama"
             width={32}
             height={32}
             loading="eager"
-            class="h-8 w-8"
+            class="h-8 w-8 shrink-0"
           />
           <span class="whitespace-nowrap text-[15px] font-extrabold tracking-tight text-[#14302f]">Beramal Bersama</span>
         </div>
@@ -179,18 +179,18 @@ const cardShadow =
       <!-- ============ 1. HERO ============ -->
       <section id="hero" class="bg-linear-to-b from-[#fff8ee] via-[#fff8ee] to-white px-5 pb-8 pt-3">
         <div class="mt-2 flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3 ring-1 ring-[#a9e6e1]">
-          <Picture
+          <Image
             src={utsmanLogo}
             widths={[200, 400]}
-            sizes="187px"
-            formats={["webp"]}
+            sizes="107px"
+            format="webp"
             quality={75}
             alt="Utsman Project, Alirkan Air Kebaikan"
             width={400}
             height={210}
             fetchpriority="high"
             loading="eager"
-            class="h-14 w-auto"
+            class="h-14 w-auto shrink-0"
           />
           <p class="border-l border-[#a9e6e1] pl-3 text-[12.5px] font-semibold leading-snug text-[#4a6261]">
             Program sedekah air bersih dari <b class="text-[#14302f]">Beramal Bersama</b>
@@ -206,12 +206,12 @@ const cardShadow =
         <!-- Hero photo + progress card -->
         <div class="relative mt-5">
           <div class={`overflow-hidden rounded-[22px] ${cardShadow} ring-1 ring-black/5`}>
-            <Picture
+            <Image
               src={heroAir}
               widths={[400, 800, 1200]}
               sizes={heroSizes}
-              formats={["webp"]}
-              quality={72}
+              format="webp"
+              quality={55}
               alt="Air bersih mengalir deras dari pipa sumur hasil Utsman Project"
               width={1080}
               height={793}
@@ -262,7 +262,7 @@ const cardShadow =
         </p>
 
         <!-- 4 angka bukti -->
-        <p class="mt-9 text-[12px] font-bold uppercase tracking-[.14em] text-[#f08a0c]">Jejak Utsman Project</p>
+        <p class="mt-9 text-[12px] font-bold uppercase tracking-[.14em] text-[#b45309]">Jejak Utsman Project</p>
         <h2 class="mt-1.5 text-[21px] font-extrabold leading-tight tracking-tight">Yang Sudah Kita Alirkan Bersama</h2>
         <div class="mt-4 grid grid-cols-2 gap-3">
           <div class="rounded-2xl bg-[#eefaf9] p-4 ring-1 ring-[#d5f3f0]">
@@ -298,25 +298,25 @@ const cardShadow =
           Mereka ikut mengajak umat menghadirkan air bersih untuk pesantren dan masjid lewat Utsman Project.
         </p>
         <div class="mt-5 overflow-hidden rounded-[22px] bg-white/10 ring-1 ring-white/20">
-          <Picture
+          <Image
             src={tokohImg}
             widths={[400, 800, 1200]}
             sizes={heroSizes}
-            formats={["webp"]}
-            quality={75}
+            format="webp"
+            quality={65}
             alt="Koh Dennis Lim, Ustadz Salim A. Fillah, dan Ustadz Handy Bonny"
             width={1080}
             height={570}
             loading="lazy"
             decoding="async"
-            class="w-full"
+            class="w-full h-auto"
           />
         </div>
       </section>
 
       <!-- ============ 2. MASALAH ============ -->
       <section class="px-5 py-12">
-        <p class="text-[12px] font-bold uppercase tracking-[.14em] text-[#f08a0c]">Kebutuhan saat ini</p>
+        <p class="text-[12px] font-bold uppercase tracking-[.14em] text-[#b45309]">Kebutuhan saat ini</p>
         <h2 class="mt-2 text-[25px] font-extrabold leading-tight tracking-tight">Masih Ada Pesantren yang Menunggu Air Bersih</h2>
         <p class="mt-3 text-[15.5px] leading-relaxed text-[#4a6261]">
           Air dipakai untuk segalanya: minum, memasak, mandi, berwudhu. Saat ini dua titik sedang dalam penggalangan:
@@ -359,12 +359,12 @@ const cardShadow =
         <h2 class="mt-2 text-[25px] font-extrabold leading-tight tracking-tight">Dari Donasi Sampai Air Mengalir</h2>
 
         <div class="mt-5 grid grid-cols-2 gap-3">
-          <Picture
+          <Image
             src={borImg}
             widths={[400, 800]}
             sizes="214px"
-            formats={["webp"]}
-            quality={72}
+            format="webp"
+            quality={60}
             alt="Proses pengeboran sumur"
             width={720}
             height={647}
@@ -372,12 +372,12 @@ const cardShadow =
             decoding="async"
             class="aspect-square w-full rounded-2xl object-cover ring-1 ring-black/5"
           />
-          <Picture
+          <Image
             src={winchImg}
             widths={[400, 800]}
             sizes="214px"
-            formats={["webp"]}
-            quality={72}
+            format="webp"
+            quality={60}
             alt="Pekerja memasang sumur dengan winch"
             width={720}
             height={1280}
@@ -408,7 +408,7 @@ const cardShadow =
                 <svg class="h-3.5 w-3.5 text-[#4a6261]" aria-hidden="true"><use href="#i-arrow" /></svg>
                 <span class="rounded-full bg-[#d5f3f0] px-2.5 py-1 text-[#0d5b58]">proses salur</span>
                 <svg class="h-3.5 w-3.5 text-[#4a6261]" aria-hidden="true"><use href="#i-arrow" /></svg>
-                <span class="inline-flex items-center gap-1 rounded-full bg-[#0e8f89] px-2.5 py-1 text-white"><svg class="h-3 w-3" aria-hidden="true"><use href="#i-check" /></svg>selesai</span>
+                <span class="inline-flex items-center gap-1 rounded-full bg-[#0b7470] px-2.5 py-1 text-white"><svg class="h-3 w-3" aria-hidden="true"><use href="#i-check" /></svg>selesai</span>
               </div>
             </div>
           </li>
@@ -421,7 +421,7 @@ const cardShadow =
 
       <!-- ============ 4. BUKTI ============ -->
       <section class="px-5 py-12">
-        <p class="text-[12px] font-bold uppercase tracking-[.14em] text-[#f08a0c]">Bukti nyata</p>
+        <p class="text-[12px] font-bold uppercase tracking-[.14em] text-[#b45309]">Bukti nyata</p>
         <h2 class="mt-2 text-[25px] font-extrabold leading-tight tracking-tight">Sudah Mengalir di Banyak Titik</h2>
         <p class="mt-1.5 text-[15px] font-semibold text-[#4a6261]">Rekap Utsman Project 2022–2026</p>
 
@@ -434,12 +434,12 @@ const cardShadow =
 
         <div class="mt-4 grid grid-cols-2 gap-3">
           <figure class="relative row-span-2 overflow-hidden rounded-2xl ring-1 ring-black/5">
-            <Picture
+            <Image
               src={darunNajahImg}
               widths={[400, 800]}
               sizes="214px"
-              formats={["webp"]}
-              quality={72}
+              format="webp"
+              quality={60}
               alt="Sumur di Ponpes Darun Najah, Wonosobo"
               width={651}
               height={1156}
@@ -450,12 +450,12 @@ const cardShadow =
             <figcaption class="absolute inset-x-2 bottom-2 rounded-xl bg-white/90 px-2.5 py-1.5 text-[11.5px] font-bold leading-tight text-[#14302f] backdrop-blur">Ponpes Darun Najah, Wonosobo</figcaption>
           </figure>
           <figure class="relative overflow-hidden rounded-2xl ring-1 ring-black/5">
-            <Picture
+            <Image
               src={alHimmahImg}
               widths={[400, 800]}
               sizes="214px"
-              formats={["webp"]}
-              quality={72}
+              format="webp"
+              quality={60}
               alt="Sumur di Masjid Al-Himmah, Cilacap"
               width={900}
               height={507}
@@ -466,12 +466,12 @@ const cardShadow =
             <figcaption class="absolute inset-x-2 bottom-2 rounded-xl bg-white/90 px-2.5 py-1.5 text-[11.5px] font-bold leading-tight text-[#14302f] backdrop-blur">Masjid Al-Himmah, Cilacap</figcaption>
           </figure>
           <figure class="relative overflow-hidden rounded-2xl ring-1 ring-black/5">
-            <Picture
+            <Image
               src={desaJohoImg}
               widths={[400, 800]}
               sizes="214px"
-              formats={["webp"]}
-              quality={72}
+              format="webp"
+              quality={60}
               alt="Sumber Air Warga Desa Joho"
               width={900}
               height={506}
@@ -482,12 +482,12 @@ const cardShadow =
             <figcaption class="absolute inset-x-2 bottom-2 rounded-xl bg-white/90 px-2.5 py-1.5 text-[11.5px] font-bold leading-tight text-[#14302f] backdrop-blur">Sumber Air Warga Desa Joho</figcaption>
           </figure>
           <figure class="relative col-span-2 overflow-hidden rounded-2xl ring-1 ring-black/5">
-            <Picture
+            <Image
               src={sumurPuleImg}
               widths={[400, 800, 1200]}
               sizes={heroSizes}
-              formats={["webp"]}
-              quality={72}
+              format="webp"
+              quality={60}
               alt="Air sumur mengalir di Dusun Pule, Gondangrejo, Karanganyar"
               width={1080}
               height={607}
@@ -498,18 +498,18 @@ const cardShadow =
             <figcaption class="absolute inset-x-2 bottom-2 rounded-xl bg-white/90 px-2.5 py-1.5 text-[11.5px] font-bold leading-tight text-[#14302f] backdrop-blur">Sumber Air Warga Dusun Pule, Karanganyar</figcaption>
           </figure>
           <figure class="col-span-2 overflow-hidden rounded-2xl ring-1 ring-black/5">
-            <Picture
+            <Image
               src={rekapImg}
               widths={[400, 800, 1200]}
               sizes={heroSizes}
-              formats={["webp"]}
-              quality={75}
+              format="webp"
+              quality={70}
               alt="Rekap titik Utsman Project 2022–2026"
               width={1039}
               height={694}
               loading="lazy"
               decoding="async"
-              class="w-full"
+              class="w-full h-auto"
             />
           </figure>
         </div>
@@ -529,12 +529,12 @@ const cardShadow =
         <h2 class="mt-2 text-[25px] font-extrabold leading-tight tracking-tight">Kenapa Namanya Utsman Project?</h2>
 
         <div class="mt-5 overflow-hidden rounded-[22px] ring-1 ring-black/5">
-          <Picture
+          <Image
             src={tanganAirImg}
             widths={[400, 800, 1200]}
             sizes={heroSizes}
-            formats={["webp"]}
-            quality={72}
+            format="webp"
+            quality={60}
             alt="Tangan menampung air bersih dari sumur"
             width={900}
             height={1125}
@@ -572,12 +572,12 @@ const cardShadow =
       <!-- ============ 6. AYAH & IBU ============ -->
       <section class="px-5 py-12">
         <div class="overflow-hidden rounded-[26px] bg-linear-to-b from-[#fff1cc] to-[#fff8ee] ring-1 ring-[#ffd35a]/50">
-          <Picture
+          <Image
             src={jamaahMasjidImg}
             widths={[400, 800, 1200]}
             sizes={heroSizes}
-            formats={["webp"]}
-            quality={72}
+            format="webp"
+            quality={60}
             alt="Jamaah ibu-ibu dan anak-anak berkumpul di masjid"
             width={822}
             height={542}
@@ -612,17 +612,17 @@ const cardShadow =
 
         <div class={`mt-5 rounded-[22px] bg-white p-5 ${cardShadow} ring-1 ring-black/5`}>
           <div class="flex items-center gap-3 border-b border-dashed border-black/10 pb-4">
-            <Picture
+            <Image
               src={logoColor}
               widths={[96, 144]}
               sizes="48px"
-              formats={["webp"]}
+              format="webp"
               quality={80}
               alt="Logo Beramal Bersama"
               width={48}
               height={48}
               loading="lazy"
-              class="h-12 w-12"
+              class="h-12 w-12 shrink-0"
             />
             <div><p class="text-[17px] font-extrabold leading-tight">Beramal Bersama</p><p class="mt-0.5 flex items-center gap-1 text-[12.5px] font-semibold text-[#0b7470]"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-shield" /></svg>Legalitas lembaga</p></div>
           </div>
@@ -643,7 +643,7 @@ const cardShadow =
 
       <!-- ============ 8. FAQ ============ -->
       <section class="px-5 py-12">
-        <p class="text-[12px] font-bold uppercase tracking-[.14em] text-[#f08a0c]">FAQ</p>
+        <p class="text-[12px] font-bold uppercase tracking-[.14em] text-[#b45309]">FAQ</p>
         <h2 class="mt-2 text-[25px] font-extrabold leading-tight tracking-tight">Pertanyaan yang Sering Ditanyakan</h2>
         <div class="mt-5 space-y-3">
           <details class={`group rounded-2xl bg-white ${cardShadow} ring-1 ring-black/5 open:ring-[#a9e6e1]`} open>
@@ -677,12 +677,12 @@ const cardShadow =
       <section id="closing" class="px-5 pb-14 pt-4">
         <div class="relative overflow-hidden rounded-[28px] bg-linear-to-b from-[#d5f3f0] via-[#eefaf9] to-white ring-1 ring-[#a9e6e1]">
           <div class="relative h-[250px] overflow-hidden">
-            <Picture
+            <Image
               src={pipaAirImg}
               widths={[400, 800]}
               sizes="300px"
-              formats={["webp"]}
-              quality={72}
+              format="webp"
+              quality={60}
               alt="Air bersih mengalir dari pipa sumur"
               width={560}
               height={478}
@@ -691,12 +691,12 @@ const cardShadow =
               class="absolute inset-y-0 left-0 h-full w-[68%] rounded-br-[40px] object-cover"
             />
             <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#eefaf9]/90 via-transparent to-transparent" aria-hidden="true"></div>
-            <Picture
+            <Image
               src={talentSalamImg}
               widths={[400, 800]}
               sizes="180px"
-              formats={["webp"]}
-              quality={75}
+              format="webp"
+              quality={70}
               alt="Tim Beramal Bersama mengucapkan salam"
               width={560}
               height={1382}
@@ -723,30 +723,30 @@ const cardShadow =
 
       <footer class="border-t border-black/5 bg-[#fff8ee] px-5 pb-28 pt-8 text-center">
         <div class="flex items-center justify-center gap-3">
-          <Picture
+          <Image
             src={logoColor}
             widths={[80, 120]}
             sizes="40px"
-            formats={["webp"]}
+            format="webp"
             quality={80}
             alt="Logo Beramal Bersama"
             width={40}
             height={40}
             loading="lazy"
-            class="h-10 w-10"
+            class="h-10 w-10 shrink-0"
           />
           <span class="h-8 w-px bg-black/15" aria-hidden="true"></span>
-          <Picture
+          <Image
             src={utsmanLogo}
             widths={[200, 400]}
             sizes="160px"
-            formats={["webp"]}
+            format="webp"
             quality={75}
             alt="Logo Utsman Project"
             width={400}
             height={210}
             loading="lazy"
-            class="h-11 w-auto"
+            class="h-11 w-auto shrink-0"
           />
         </div>
         <p class="mt-2 text-[14px] font-extrabold">Beramal Bersama · Utsman Project</p>
@@ -754,14 +754,14 @@ const cardShadow =
       </footer>
 
       <!-- ============ STICKY BAR ============ -->
-      <div id="sticky" class="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[480px]" aria-hidden="true">
+      <div id="sticky" class="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[480px]" aria-hidden="true" inert>
         <div class="flex items-center gap-3 border-t border-black/5 bg-white/95 px-4 pt-3 shadow-[0_-8px_24px_-10px_rgba(20,48,47,.25)] backdrop-blur" style="padding-bottom:max(12px, env(safe-area-inset-bottom))">
           <div class="flex min-w-0 flex-1 items-center gap-2">
-            <Picture
+            <Image
               src={utsmanLogo}
               widths={[160, 320]}
               sizes="69px"
-              formats={["webp"]}
+              format="webp"
               quality={75}
               alt=""
               width={400}
@@ -891,6 +891,7 @@ const cardShadow =
       const show = pastHero && !atClosing;
       sticky.classList.toggle("show", show);
       sticky.setAttribute("aria-hidden", show ? "false" : "true");
+      sticky.inert = !show;
       sticky.querySelectorAll("a").forEach((a) => {
         a.tabIndex = show ? 0 : -1;
       });
