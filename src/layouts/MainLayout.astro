@@ -60,50 +60,35 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
     <Seo {...seoProps} />
     <slot name="head" />
 
-    {
-      !disableGoogleFonts && (
-        <>
-          <!-- Font -->
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {!disableGoogleFonts && (
+      <>
+        <!-- Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-          <link
-            rel="preload"
-            as="style"
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-          />
+        <link
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        />
 
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          media="print"
+          onload="this.media='all'"
+        />
+
+        <noscript>
           <link
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-            media="print"
-            onload="this.media='all'"
           />
-
-          <noscript>
-            <link
-              rel="stylesheet"
-              href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-            />
-          </noscript>
-        </>
-      )
-    }
+        </noscript>
+      </>
+    )}
 
     <!-- Google Tag Manager -->
-    <script is:inline>
-      (function (w, d, s, l, i) {
-        if (!i) return;
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-MRG9WCSJ");
-    </script>
     <script is:inline>
       (function (w, d, s, l, i) {
         if (!i) return;
@@ -144,7 +129,8 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
         "https://connect.facebook.net/en_US/fbevents.js",
       );
 
-      fbq("init", "1819072569103407");
+      fbq("init", "878035165371901");
+      fbq("init", "1223837748504700");
       fbq("track", "PageView");
     </script>
 
@@ -169,28 +155,6 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
     <!-- App Splash & Entrance Loader -->
     <!-- <AppSplashScreen /> -->
 
-    <!-- GTM NoScript -->
-    <!-- {
-      GTM_ID && (
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=GTM-MRG9WCSJ`}
-            height="0"
-            width="0"
-            style="display:none;visibility:hidden"
-          />
-        </noscript>
-      )
-    } -->
-
-    <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=GTM-MRG9WCSJ`}
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-      ></iframe>
-    </noscript>
     <noscript>
       <iframe
         src={`https://www.googletagmanager.com/ns.html?id=GTM-WN8KVZ4`}
@@ -206,7 +170,13 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
         height="1"
         width="1"
         style="display:none"
-        src="https://www.facebook.com/tr?id=1819072569103407&ev=PageView&noscript=1"
+        src="https://www.facebook.com/tr?id=878035165371901&ev=PageView&noscript=1"
+      />
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=1223837748504700&ev=PageView&noscript=1"
       />
     </noscript>
 
