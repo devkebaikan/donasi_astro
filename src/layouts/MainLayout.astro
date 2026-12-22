@@ -100,11 +100,24 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
         j.async = true;
         j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
         f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-MRG9WCSJ");
+    </script>
+    <script is:inline>
+      (function (w, d, s, l, i) {
+        if (!i) return;
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
       })(window, document, "script", "dataLayer", "GTM-WN8KVZ4");
     </script>
 
-    {/* Meta Pixel   */}
-    <!-- <script is:inline>
+    <!-- Meta Pixel -->
+    <script is:inline>
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
         n = f.fbq = function () {
@@ -129,10 +142,9 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
         "https://connect.facebook.net/en_US/fbevents.js",
       );
 
-      fbq("init", "878035165371901");
-      fbq("init", "1223837748504700");
+      fbq("init", "1819072569103407");
       fbq("track", "PageView");
-    </script> -->
+    </script>
 
     <!-- Service Worker Registration -->
     <script is:inline>
@@ -155,6 +167,28 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
     <!-- App Splash & Entrance Loader -->
     <!-- <AppSplashScreen /> -->
 
+    <!-- GTM NoScript -->
+    <!-- {
+      GTM_ID && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=GTM-MRG9WCSJ`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+          />
+        </noscript>
+      )
+    } -->
+
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=GTM-MRG9WCSJ`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
     <noscript>
       <iframe
         src={`https://www.googletagmanager.com/ns.html?id=GTM-WN8KVZ4`}
@@ -164,22 +198,15 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
       ></iframe>
     </noscript>
 
-    {/* Meta Pixel NoScript (dimatikan sementara karena sudah di-handle GTM)
+    <!-- Meta Pixel NoScript -->
     <noscript>
       <img
         height="1"
         width="1"
         style="display:none"
-        src="https://www.facebook.com/tr?id=878035165371901&ev=PageView&noscript=1"
-      />
-      <img
-        height="1"
-        width="1"
-        style="display:none"
-        src="https://www.facebook.com/tr?id=1223837748504700&ev=PageView&noscript=1"
+        src="https://www.facebook.com/tr?id=1819072569103407&ev=PageView&noscript=1"
       />
     </noscript>
-    */}
 
     <!-- SPA Page View Tracking -->
     <script is:inline>
@@ -192,10 +219,10 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
           page_title: document.title,
         });
 
-        // Meta Pixel virtual pageview (dimatikan sementara karena sudah di-handle GTM)
-        // if (window.fbq) {
-        //   fbq("track", "PageView");
-        // }
+        // Meta Pixel virtual pageview
+        if (window.fbq) {
+          fbq("track", "PageView");
+        }
       }
 
       document.addEventListener("astro:page-load", trackPageView);
