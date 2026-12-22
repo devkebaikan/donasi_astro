@@ -116,7 +116,7 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
       })(window, document, "script", "dataLayer", "GTM-WN8KVZ4");
     </script>
 
-    <!-- Meta Pixel -->
+    {/* Meta Pixel (dinonaktifkan sementara)
     <script is:inline>
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
@@ -145,6 +145,7 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
       fbq("init", "1819072569103407");
       fbq("track", "PageView");
     </script>
+    */}
 
     <!-- Service Worker Registration -->
     <script is:inline>
@@ -198,7 +199,7 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
       ></iframe>
     </noscript>
 
-    <!-- Meta Pixel NoScript -->
+    {/* Meta Pixel NoScript (dinonaktifkan sementara)
     <noscript>
       <img
         height="1"
@@ -207,6 +208,7 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
         src="https://www.facebook.com/tr?id=1819072569103407&ev=PageView&noscript=1"
       />
     </noscript>
+    */}
 
     <!-- SPA Page View Tracking -->
     <script is:inline>
@@ -219,10 +221,10 @@ const { disableGoogleFonts = false, ...seoProps } = Astro.props;
           page_title: document.title,
         });
 
-        // Meta Pixel virtual pageview
-        if (window.fbq) {
-          fbq("track", "PageView");
-        }
+        // Meta Pixel virtual pageview (dinonaktifkan sementara)
+        // if (window.fbq) {
+        //   fbq("track", "PageView");
+        // }
       }
 
       document.addEventListener("astro:page-load", trackPageView);
